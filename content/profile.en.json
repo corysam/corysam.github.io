@@ -5,5 +5,12 @@
     "Since late 2024, I have been freelancing from Bangkok. I delivered a headless Strapi / React website for a chess club, including the full migration from Drupal, then AI automation agents for a data agency. That second project convinced me that a developer's value is shifting towards designing systems that integrate LLMs reliably: orchestration, evaluation, costs, observability.",
     "I am moving back to France in February 2027 and I am available now for remote, freelance or permanent positions."
   ],
-  "expertises": ["TypeScript", "React", "Node.js / Nest.js", "PostgreSQL", "Docker", "LLM agents"]
+  "expertises": [
+    "TypeScript",
+    "React",
+    "Node.js / Nest.js",
+    "PostgreSQL",
+    "Docker",
+    "LLM agents"
+  ]
 }
