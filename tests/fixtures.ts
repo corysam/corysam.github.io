@@ -14,6 +14,7 @@ export const makeProject = (over: Partial<Project> = {}): Project => ({
   method: "Méthode d'Alpha.",
   result: "Résultat d'Alpha.",
   order: 1,
+  tech: ["React", "Nest.js"],
   links: [],
   images: [],
   ...over,

@@ -55,7 +55,7 @@ const fr = {
     scrollDown: "Voir la suite",
   },
   about: { title: "À propos de moi", photoAlt: "Photo de profil" },
-  project: { mission: "Mission", problem: "Problème", method: "Méthode", result: "Résultat" },
+  project: { mission: "Mission", problem: "Problème", method: "Méthode", result: "Résultat", tech: "Technologies" },
   experiment: {
     description: "Description",
     idea: "L'idée",
@@ -114,7 +114,7 @@ const en: Dictionary = {
     scrollDown: "Scroll down",
   },
   about: { title: "About me", photoAlt: "Profile photo" },
-  project: { mission: "Mission", problem: "Problem", method: "Method", result: "Result" },
+  project: { mission: "Mission", problem: "Problem", method: "Method", result: "Result", tech: "Technologies" },
   experiment: {
     description: "Description",
     idea: "Idea",

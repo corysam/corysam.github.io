@@ -90,6 +90,12 @@ function toImages(value: unknown): string[] {
   return value.map(text).filter((src) => src !== "");
 }
 
+/** Technologies : champ structurel, toujours lu dans le fichier français. */
+function toTech(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.map(text).filter((item) => item !== "");
+}
+
 /** Un `order` absent ou illisible passe en fin de liste plutôt qu'en NaN. */
 function toOrder(value: unknown): number {
   const n = typeof value === "string" ? Number(value) : value;
@@ -118,6 +124,7 @@ export function getProjects(contentDir: string = defaultContentDir(), locale: Lo
         method: t("method"),
         result: t("result"),
         order: toOrder(data.order),
+        tech: toTech(data.tech),
         links: toLinks(data.links, tr.links),
         images: toImages(data.images),
       } satisfies Project;
@@ -142,11 +149,6 @@ function toPercent(value: unknown): number | undefined {
   if (value === null || value === undefined || value === "") return undefined;
   const n = typeof value === "string" ? Number(value) : value;
   return typeof n === "number" && Number.isFinite(n) ? n : undefined;
-}
-
-function toTech(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-  return value.map(text).filter((item) => item !== "");
 }
 
 export function getExperiments(contentDir: string = defaultContentDir(), locale: Locale = DEFAULT_LOCALE): Experiment[] {

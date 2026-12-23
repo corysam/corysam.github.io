@@ -2,7 +2,7 @@
 
 import type { Project } from "@/lib/types";
 import { StatusPill } from "./StatusPill";
-import { Modal, ModalImages, ModalLinks, ModalRows } from "./Modal";
+import { Modal, ModalImages, ModalLinks, ModalRows, ModalTech } from "./Modal";
 import { useI18n } from "./I18nProvider";
 
 export function ProjectModal({
@@ -35,6 +35,7 @@ export function ProjectModal({
               { label: t.project.result, text: project.result },
             ]}
           />
+          <ModalTech items={project.tech} label={t.project.tech} />
           <ModalImages images={project.images} alt={project.name} />
           <ModalLinks links={project.links} />
         </>

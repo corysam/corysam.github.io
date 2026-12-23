@@ -14,7 +14,7 @@ learnings: "Ce prototype m'a fait découvrir les différentes étapes de la conc
 nextSteps: Terminer le système de mémoire des obstacles et de leur apparition dans le champ de vision du joueur, puis développer le système de combat.
 tech:
   - Godot
-  - Gdscript
+  - GDScript
 links: []
 images:
   - /projects/samouraiaveugleWIP.png

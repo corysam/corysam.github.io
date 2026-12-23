@@ -51,6 +51,11 @@ collections:
       - { name: problem, label: Problème, widget: text, required: false, i18n: true }
       - { name: method, label: Méthode, widget: text, required: false, i18n: true }
       - { name: result, label: Résultat, widget: text, required: false, i18n: true }
+      - name: tech
+        label: Technologies
+        widget: list
+        required: false
+        field: { name: item, label: Technologie, widget: string }
       - name: links
         label: Liens
         widget: list

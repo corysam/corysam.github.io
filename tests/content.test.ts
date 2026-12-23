@@ -79,6 +79,7 @@ describe("getProjects", () => {
     const dir = makeContentDir({ "projects/mon-projet.md": projectMd() });
     const [p] = getProjects(dir);
     expect(p.id).toBe("mon-projet");
+    expect(p.tech).toEqual([]);
     expect(p.links).toEqual([]);
     expect(p.images).toEqual([]);
     expect(p.order).toBe(999);
@@ -163,6 +164,13 @@ describe("getProjects — contenu incomplet", () => {
     expect(getProjects(dir)[0].links).toEqual([
       { label: "Demo", href: "https://example.com/demo" },
     ]);
+  });
+
+  it("écarte les technologies vides", () => {
+    const dir = makeContentDir({
+      "projects/a.md": projectMd({ tech: ["React", "", null, "  Nest.js  "] }),
+    });
+    expect(getProjects(dir)[0].tech).toEqual(["React", "Nest.js"]);
   });
 
   it("écarte les images vides", () => {
@@ -431,12 +439,14 @@ describe("traductions (fichiers *.en.*)", () => {
       "projects/a.md": projectMd({
         status: "Delivered",
         order: 3,
+        tech: ["React"],
         images: ["/a.png"],
         links: [{ label: "Site", href: "https://example.com/fr" }],
       }),
       "projects/a.en.md": projectMd({
         status: "Abandoned",
         order: 1,
+        tech: ["Vue"],
         images: ["/autre.png"],
         links: [{ label: "Website", href: "https://example.com/en" }],
       }),
@@ -446,6 +456,7 @@ describe("traductions (fichiers *.en.*)", () => {
 
     expect(p.status).toBe("Delivered");
     expect(p.order).toBe(3);
+    expect(p.tech).toEqual(["React"]);
     expect(p.images).toEqual(["/a.png"]);
     expect(p.links).toEqual([{ label: "Website", href: "https://example.com/fr" }]);
   });

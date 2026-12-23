@@ -3,7 +3,7 @@
 import type { Experiment } from "@/lib/types";
 import { experimentStatusColor, mix } from "@/lib/types";
 import { statusLabel } from "@/lib/i18n";
-import { Modal, ModalImages, ModalLinks, ModalRows } from "./Modal";
+import { Modal, ModalImages, ModalLinks, ModalRows, ModalTech } from "./Modal";
 import { useI18n } from "./I18nProvider";
 
 /** Pastille de statut d'une expérience — couleurs propres aux side projects. */
@@ -62,18 +62,7 @@ export function ExperimentModal({
             ]}
           />
 
-          {experiment.tech.length > 0 && (
-            <ul aria-label={t.experiment.tech} className="mt-6 flex flex-wrap gap-2">
-              {experiment.tech.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full border border-line-soft px-3 py-1 text-xs text-muted"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
+          <ModalTech items={experiment.tech} label={t.experiment.tech} />
 
           <ModalImages images={experiment.images} alt={experiment.name} />
           <ModalLinks links={experiment.links} />

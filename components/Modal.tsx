@@ -115,6 +115,21 @@ export function ModalRows({ rows }: { rows: { label: string; text: string }[] })
   );
 }
 
+/** Puces des technologies utilisées, identiques sur les deux fiches. */
+export function ModalTech({ items, label }: { items: string[]; label: string }) {
+  if (items.length === 0) return null;
+
+  return (
+    <ul aria-label={label} className="mt-6 flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li key={item} className="rounded-full border border-line-soft px-3 py-1 text-xs text-muted">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Galerie d'aperçus, identique sur les deux fiches. */
 export function ModalImages({ images, alt }: { images: string[]; alt: string }) {
   const { t } = useI18n();

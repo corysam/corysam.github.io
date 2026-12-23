@@ -8,6 +8,10 @@ mission: Remplacer un site Drupal vieillissant par une plateforme moderne, simpl
 problem: Le CMS existant était lourd à maintenir, difficile à faire évoluer et décourageait les membres du club de publier. Toute refonte impliquait de migrer plusieurs années d'articles, de résultats et de médias.
 method: Conception d'un nouveau schéma de contenu dans Strapi, front-end React découplé consommant l'API, puis écriture de scripts de transformation et de migration pour reprendre l'intégralité des données Drupal. Mise en production avec validation du contenu migré page par page.
 result: Un site headless en production, administré en autonomie par le club, avec 100 % du contenu historique repris et un socle prêt à évoluer.
+tech:
+  - React
+  - Strapi
+  - Drupal
 links:
   - label: Voir le site
     href: https://carquefou-echecs.fr

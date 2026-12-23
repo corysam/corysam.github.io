@@ -133,6 +133,18 @@ describe("ProjectModal", () => {
     expect(screen.queryByText("Orphelin")).not.toBeInTheDocument();
   });
 
+  it("liste les technologies du projet", () => {
+    render(<ProjectModal project={makeProject()} onClose={vi.fn()} />);
+    const list = screen.getByRole("list", { name: "Technologies" });
+    expect(list).toHaveTextContent("React");
+    expect(list).toHaveTextContent("Nest.js");
+  });
+
+  it("n'affiche aucune puce de technologie quand la liste est vide", () => {
+    render(<ProjectModal project={makeProject({ tech: [] })} onClose={vi.fn()} />);
+    expect(screen.queryByRole("list", { name: /technologies/i })).not.toBeInTheDocument();
+  });
+
   it("affiche les images du projet avec un alt utile", () => {
     render(
       <ProjectModal project={makeProject({ images: ["/a.svg", "/b.svg"] })} onClose={vi.fn()} />

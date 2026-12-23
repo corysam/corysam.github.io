@@ -15,7 +15,7 @@ idea: Etant dans un petit appartement j'avais besoin d'un tts pour pouvoir commu
 learnings: ''
 nextSteps: ''
 tech:
-  - Typecript
+  - TypeScript
   - Electron
 links: []
 images: []

@@ -23,6 +23,7 @@ export type Project = {
   method: string;
   result: string;
   order: number;
+  tech: string[];
   links: ProjectLink[];
   images: string[];
 };
