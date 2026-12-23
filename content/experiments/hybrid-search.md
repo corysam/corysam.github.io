@@ -1,6 +1,5 @@
 ---
-name: Recherche hybride pgvector
-label: Hybrid search
+name: Hybrid search
 category: IA
 accent: violet
 order: 3

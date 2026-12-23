@@ -1,6 +1,5 @@
 ---
-name: Agent loop from scratch
-label: Agent loop
+name: Agent loop
 category: AI
 description: >-
   A hand-written agent loop with tool calling, no framework.

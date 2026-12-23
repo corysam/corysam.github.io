@@ -1,6 +1,5 @@
 ---
-name: Assistant du portfolio
-label: Assistant RAG
+name: Assistant RAG
 category: IA
 accent: violet
 order: 6

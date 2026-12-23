@@ -84,12 +84,8 @@ collections:
     identifier_field: name
     slug: "{{slug}}"
     fields:
-      - { name: name, label: Nom, widget: string, i18n: true }
-      - name: label
-        label: "Texte de la bulle (défaut : le nom)"
-        widget: string
-        required: false
-        i18n: true
+      # Affiché à la fois dans la bulle et en titre de la fiche : rester court.
+      - { name: name, label: "Nom (bulle et titre de la fiche)", widget: string, i18n: true }
       - { name: category, label: Catégorie, widget: string, required: false, i18n: true }
       - name: accent
         label: Couleur de la bulle

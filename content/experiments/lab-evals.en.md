@@ -1,6 +1,5 @@
 ---
-name: Evaluation harness
-label: Evals
+name: Evals
 category: AI
 description: >-
   A reference question set run in CI to measure the answer quality of an LLM

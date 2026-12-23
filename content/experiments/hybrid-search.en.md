@@ -1,6 +1,5 @@
 ---
-name: Hybrid search with pgvector
-label: Hybrid search
+name: Hybrid search
 category: AI
 description: >-
   Semantic and full-text search combined in PostgreSQL, with reranking.

@@ -1,6 +1,5 @@
 ---
 name: VoiceMixer
-label: ''
 category: ''
 accent: cyan
 x: null

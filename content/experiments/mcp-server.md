@@ -1,6 +1,5 @@
 ---
-name: Serveur MCP
-label: MCP
+name: MCP
 category: IA
 accent: violet
 order: 5

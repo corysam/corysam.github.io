@@ -1,6 +1,5 @@
 ---
 name: VoiceMixer
-label: ''
 category: ''
 description: |-
   A tool that mixes several inputs, TTS + soundboard, with Piper-TTS used to train my own voice.

@@ -39,13 +39,12 @@ export type ExperimentStatus = KnownExperimentStatus | (string & {});
 /**
  * Petit projet personnel inachevé, présenté dans le Laboratory. Le fichier
  * porte à la fois la fiche (name, idea, learnings…) et sa bulle dans le graphe
- * (label, category, accent, x, y) : une expérience = un fichier.
+ * (category, accent, x, y) : une expérience = un fichier. `name` sert à la fois
+ * de texte de la bulle et de titre de la fiche.
  */
 export type Experiment = {
   id: string;
   name: string;
-  /** Texte court de la bulle — retombe sur `name` quand il est absent. */
-  label: string;
   category: string;
   accent: AccentName;
   /**

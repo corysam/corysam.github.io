@@ -1,6 +1,5 @@
 ---
-name: Portfolio assistant
-label: RAG assistant
+name: RAG assistant
 category: AI
 description: >-
   An assistant that answers questions about my background and projects, based

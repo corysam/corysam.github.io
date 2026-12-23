@@ -1,6 +1,5 @@
 ---
 name: Blind Samouraï
-label: Blind SamouraÏ
 category: Game Dev
 accent: red
 x: null

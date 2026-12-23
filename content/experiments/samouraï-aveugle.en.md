@@ -1,6 +1,5 @@
 ---
 name: Blind Samurai
-label: Blind Samurai
 category: Game Dev
 description: A top-down RPG built with Godot, in which the player plays as a blind samurai.
 idea: "The concept is to play as a blind character. In gameplay terms, obstacles and enemies are hidden from view: the only visual cues are representations of the game's soundscape."

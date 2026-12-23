@@ -41,7 +41,6 @@ const projectMd = (over: Record<string, unknown> = {}) => {
 const experimentMd = (over: Record<string, unknown> = {}) => {
   const fields: Record<string, unknown> = {
     name: "Automates",
-    label: "Automata",
     category: "Simulation",
     accent: "violet",
     x: 22,
@@ -206,7 +205,6 @@ describe("getExperiments", () => {
 
     expect(e.id).toBe("cellular-automata");
     expect(e.name).toBe("Automates");
-    expect(e.label).toBe("Automata");
     expect(e.category).toBe("Simulation");
     expect(e.accent).toBe("violet");
     expect(e.x).toBe(22);
@@ -231,20 +229,21 @@ describe("getExperiments", () => {
     expect(getExperiments(dir)).toEqual([]);
   });
 
-  // La bulle est étroite : `label` porte le texte court, `name` le titre de la
-  // modale. Un seul des deux renseigné doit suffire.
-  it("retombe sur le nom quand la bulle n'a pas de libellé court", () => {
-    const dir = makeContentDir({ "experiments/a.md": experimentMd({ label: "" }) });
-    expect(getExperiments(dir)[0].label).toBe("Automates");
+  // `name` est à la fois le texte de la bulle et le titre de la fiche : un
+  // ancien `label` resté dans un fichier ne doit plus rien piloter.
+  it("ignore un ancien champ label", () => {
+    const dir = makeContentDir({ "experiments/a.md": experimentMd({ label: "Automata" }) });
+    const [e] = getExperiments(dir);
+    expect(e.name).toBe("Automates");
+    expect(e).not.toHaveProperty("label");
   });
 
   it("retombe sur l'id du fichier quand le nom est vide", () => {
-    const dir = makeContentDir({ "experiments/midi-toy.md": experimentMd({ name: "", label: "" }) });
+    const dir = makeContentDir({ "experiments/midi-toy.md": experimentMd({ name: "" }) });
 
     const [e] = getExperiments(dir);
 
     expect(e.name).toBe("Midi Toy");
-    expect(e.label).toBe("Midi Toy");
   });
 
   // `accent` pilote directement une variable CSS : une valeur hors liste
@@ -282,7 +281,7 @@ describe("getExperiments", () => {
   it("charge une expérience au frontmatter entièrement vide", () => {
     const dir = makeContentDir({
       "experiments/midi-toy.md":
-        "---\nname:\nlabel:\ncategory:\naccent:\nstatus:\nyear:\ndescription:\nidea:\nlearnings:\nnextSteps:\ntech:\nlinks:\nimages:\n---\n",
+        "---\nname:\ncategory:\naccent:\nstatus:\nyear:\ndescription:\nidea:\nlearnings:\nnextSteps:\ntech:\nlinks:\nimages:\n---\n",
     });
 
     const [e] = getExperiments(dir);
@@ -464,7 +463,7 @@ describe("traductions (fichiers *.en.*)", () => {
   it("traduit les expériences sans toucher à la bulle", () => {
     const dir = makeContentDir({
       "experiments/a.md": experimentMd({ name: "Automates", category: "Simulation", accent: "cyan", x: 10 }),
-      "experiments/a.en.md": experimentMd({ name: "Automata", label: "", category: "Sim", idea: "A wish.", accent: "red", x: 90 }),
+      "experiments/a.en.md": experimentMd({ name: "Automata", category: "Sim", idea: "A wish.", accent: "red", x: 90 }),
     });
 
     const [e] = getExperiments(dir, "en");
@@ -472,8 +471,6 @@ describe("traductions (fichiers *.en.*)", () => {
     expect(e.name).toBe("Automata");
     expect(e.category).toBe("Sim");
     expect(e.idea).toBe("A wish.");
-    // label vide dans la traduction : le libellé court du français reste prioritaire sur le nom.
-    expect(e.label).toBe("Automata");
     expect(e.accent).toBe("cyan");
     expect(e.x).toBe(10);
     expect(getExperiments(dir).map((x) => x.id)).toEqual(["a"]);

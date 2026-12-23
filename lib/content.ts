@@ -169,8 +169,6 @@ export function getExperiments(contentDir: string = defaultContentDir(), locale:
       return {
         id,
         name,
-        // La bulle est étroite : `label` est le texte court, `name` le titre de la fiche.
-        label: t("label") || name,
         category: t("category"),
         accent: toAccent(data.accent),
         x: toPercent(data.x),

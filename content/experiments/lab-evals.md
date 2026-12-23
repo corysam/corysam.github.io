@@ -1,6 +1,5 @@
 ---
-name: Harness d'évaluation
-label: Evals
+name: Evals
 category: IA
 accent: violet
 order: 4

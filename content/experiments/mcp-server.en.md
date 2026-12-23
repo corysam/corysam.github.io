@@ -1,6 +1,5 @@
 ---
-name: MCP server
-label: MCP
+name: MCP
 category: AI
 description: >-
   Expose tools to agents through the Model Context Protocol.

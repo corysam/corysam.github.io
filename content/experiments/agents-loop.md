@@ -1,6 +1,5 @@
 ---
-name: Boucle d'agent from scratch
-label: Agent loop
+name: Agent loop
 category: IA
 accent: violet
 order: 2

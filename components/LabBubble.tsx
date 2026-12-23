@@ -29,7 +29,7 @@ export function LabBubble({
         <span className="whitespace-nowrap text-xs" style={{ color }}>
           {experiment.category}
         </span>
-        <span className="-mt-0.5 text-sm text-ink">{experiment.label}</span>
+        <span className="-mt-0.5 text-sm text-ink">{experiment.name}</span>
       </span>
     </motion.button>
   );

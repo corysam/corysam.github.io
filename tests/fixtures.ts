@@ -25,7 +25,6 @@ export const gridProject = makeProject({ id: "alpha", name: "Alpha" });
 export const makeExperiment = (over: Partial<PlacedExperiment> = {}): PlacedExperiment => ({
   id: "lab-a",
   name: "Automates cellulaires",
-  label: "Automata",
   category: "Simulation",
   accent: "violet",
   x: 20,
@@ -43,12 +42,11 @@ export const makeExperiment = (over: Partial<PlacedExperiment> = {}): PlacedExpe
   ...over,
 });
 
-export const experimentA = makeExperiment({ id: "lab-a", name: "Lab A", label: "Bulle A" });
+export const experimentA = makeExperiment({ id: "lab-a", name: "Bulle A" });
 
 export const experimentB = makeExperiment({
   id: "lab-b",
-  name: "Lab B",
-  label: "Bulle B",
+  name: "Bulle B",
   category: "Jeu",
   accent: "red",
   x: 70,
