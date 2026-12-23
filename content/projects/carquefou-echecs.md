@@ -15,5 +15,6 @@ tech:
 links:
   - label: Voir le site
     href: https://carquefou-echecs.fr
-images: []
+images:
+  - /projects/pasted-image-1798025722696.png
 ---
