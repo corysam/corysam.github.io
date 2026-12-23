@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { ImageWithFallback } from "./ImageWithFallback";
@@ -130,29 +131,125 @@ export function ModalTech({ items, label }: { items: string[]; label: string }) 
   );
 }
 
-/** Galerie d'aperçus, identique sur les deux fiches. */
+/** Galerie d'aperçus, identique sur les deux fiches. Un clic agrandit l'image. */
 export function ModalImages({ images, alt }: { images: string[]; alt: string }) {
   const { t } = useI18n();
+  const [enlarged, setEnlarged] = useState<number | null>(null);
+  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
+  const close = useCallback(() => {
+    // Le focus revient sur la vignette qui a ouvert l'image.
+    if (enlarged !== null) triggers.current[enlarged]?.focus();
+    setEnlarged(null);
+  }, [enlarged]);
   if (images.length === 0) return null;
 
   return (
-    <div className="mt-7 grid gap-4 sm:grid-cols-2">
-      {images.map((src, i) => (
+    <>
+      <div className="mt-7 grid gap-4 sm:grid-cols-2">
+        {images.map((src, i) => (
+          <motion.div
+            key={src}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 + i * 0.1 }}
+            className="overflow-hidden rounded-2xl border border-line-soft"
+          >
+            <button
+              type="button"
+              ref={(el) => {
+                triggers.current[i] = el;
+              }}
+              onClick={() => setEnlarged(i)}
+              aria-label={t.modal.enlarge(t.modal.preview(alt, i + 1))}
+              className="block h-full w-full cursor-zoom-in"
+            >
+              <ImageWithFallback
+                src={src}
+                alt={t.modal.preview(alt, i + 1)}
+                className="aspect-[4/3] h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+              />
+            </button>
+          </motion.div>
+        ))}
+      </div>
+      <Lightbox
+        src={enlarged === null ? null : images[enlarged]}
+        alt={enlarged === null ? "" : t.modal.preview(alt, enlarged + 1)}
+        onClose={close}
+      />
+    </>
+  );
+}
+
+/**
+ * Image agrandie par-dessus la fiche, le reste de l'écran grisé.
+ * Rendue dans <body> : la fiche est animée par transform, ce qui ferait de
+ * son cadre le repère de `position: fixed` au lieu de la fenêtre.
+ * Elle vit toujours à l'intérieur d'une fiche ouverte : le défilement est
+ * déjà bloqué, et Échap ne doit fermer qu'elle.
+ */
+function Lightbox({ src, alt, onClose }: { src: string | null; alt: string; onClose: () => void }) {
+  const { t } = useI18n();
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const open = src !== null;
+
+  useEffect(() => {
+    if (!open) return;
+    // Phase de capture sur window : passe avant l'écouteur de la fiche et
+    // l'empêche de recevoir la touche.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      onClose();
+    };
+    window.addEventListener("keydown", onKey, true);
+    closeButton.current?.focus();
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [open, onClose]);
+
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
+    <AnimatePresence>
+      {open && (
         <motion.div
-          key={src}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 + i * 0.1 }}
-          className="overflow-hidden rounded-2xl border border-line-soft"
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-[rgba(5,8,22,0.8)] p-4 backdrop-blur-sm sm:p-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
         >
-          <ImageWithFallback
-            src={src}
-            alt={t.modal.preview(alt, i + 1)}
-            className="aspect-[4/3] h-full w-full object-cover"
-          />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={alt}
+            onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 280, damping: 28 }}
+            className="relative max-h-full max-w-full"
+          >
+            <ImageWithFallback
+              src={src}
+              alt={alt}
+              className="max-h-[85vh] max-w-full rounded-2xl border border-line-soft object-contain shadow-[0_30px_80px_rgba(0,0,0,0.5)]"
+            />
+            <motion.button
+              ref={closeButton}
+              onClick={onClose}
+              whileHover={{ rotate: 90, scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-[rgba(5,8,22,0.6)] text-muted transition-colors hover:text-white"
+              aria-label={t.modal.close}
+            >
+              <X size={18} />
+            </motion.button>
+          </motion.div>
         </motion.div>
-      ))}
-    </div>
+      )}
+    </AnimatePresence>,
+    document.body
   );
 }
 

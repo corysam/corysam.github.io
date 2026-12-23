@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitForElementToBeRemoved, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ProjectModal } from "@/components/ProjectModal";
 import { emptyProject, makeProject } from "./fixtures";
@@ -151,5 +151,50 @@ describe("ProjectModal", () => {
     );
     expect(screen.getAllByRole("img")).toHaveLength(2);
     expect(screen.getByAltText("Alpha aperçu 1")).toBeInTheDocument();
+  });
+});
+
+describe("agrandissement des images", () => {
+  const withImages = makeProject({ images: ["/a.svg", "/b.svg"] });
+
+  async function openSecond(onClose = vi.fn()) {
+    render(<ProjectModal project={withImages} onClose={onClose} />);
+    await userEvent.click(screen.getByRole("button", { name: "Agrandir : Alpha aperçu 2" }));
+    return screen.getByRole("dialog", { name: "Alpha aperçu 2" });
+  }
+
+  it("un clic sur une image l'ouvre en grand dans une seconde modale", async () => {
+    const lightbox = await openSecond();
+    expect(lightbox).toHaveAttribute("aria-modal", "true");
+    expect(within(lightbox).getByRole("img")).toHaveAttribute("src", "/b.svg");
+  });
+
+  it("Échap ferme l'image agrandie sans fermer la fiche", async () => {
+    const onClose = vi.fn();
+    await openSecond(onClose);
+
+    await userEvent.keyboard("{Escape}");
+
+    await waitForElementToBeRemoved(() => screen.queryByRole("dialog", { name: "Alpha aperçu 2" }));
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole("dialog", { name: "Alpha" })).toBeInTheDocument();
+  });
+
+  it("un clic sur le fond grisé ferme l'image agrandie sans fermer la fiche", async () => {
+    const onClose = vi.fn();
+    const lightbox = await openSecond(onClose);
+
+    await userEvent.click(lightbox.parentElement!);
+
+    await waitForElementToBeRemoved(() => screen.queryByRole("dialog", { name: "Alpha aperçu 2" }));
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("le bouton de fermeture ferme l'image agrandie", async () => {
+    const lightbox = await openSecond();
+
+    await userEvent.click(within(lightbox).getByRole("button", { name: "Fermer" }));
+
+    await waitForElementToBeRemoved(() => screen.queryByRole("dialog", { name: "Alpha aperçu 2" }));
   });
 });

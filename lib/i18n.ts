@@ -75,6 +75,7 @@ const fr = {
   modal: {
     close: "Fermer",
     preview: (name: string, n: number) => `${name} aperçu ${n}`,
+    enlarge: (alt: string) => `Agrandir : ${alt}`,
     imageUnavailable: (alt: string) => `Image indisponible : ${alt}`,
   },
   footer: { developedWith: "Développé avec", by: "par" },
@@ -133,6 +134,7 @@ const en: Dictionary = {
   modal: {
     close: "Close",
     preview: (name: string, n: number) => `${name} preview ${n}`,
+    enlarge: (alt: string) => `Enlarge: ${alt}`,
     imageUnavailable: (alt: string) => `Image unavailable: ${alt}`,
   },
   footer: { developedWith: "Developed with", by: "by" },
